@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscrição — COM(CIÊNCIA) E EXTENSÃO | ADMcast FECISC/UECE</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0e11; --surface: #16181d; --surface2: #1e2027;
+    --border: rgba(255,255,255,0.08);
+    --accent: #e8a820; --accent2: #f0c040;
+    --text: #f0ede8; --muted: #8a8880; --muted2: #5a5855;
+    --success: #2ec97a; --red: #e84040;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; padding: 0 0 4rem; }
+
+  .header { background: linear-gradient(180deg, #0a0b0e 0%, var(--bg) 100%); border-bottom: 1px solid var(--border); padding: 2.5rem 1.5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 400px; height: 200px; background: radial-gradient(ellipse at center, rgba(232,168,32,0.12) 0%, transparent 70%); pointer-events: none; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(232,168,32,0.12); border: 1px solid rgba(232,168,32,0.3); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 1rem; }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .header-logo { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 8vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.25rem; }
+  .header-logo span { color: var(--accent); }
+  .header-subtitle { font-size: clamp(0.75rem, 2.5vw, 0.9rem); color: var(--muted); letter-spacing: 0.04em; margin-bottom: 1.25rem; font-weight: 500; }
+  .header-title { font-size: clamp(0.85rem, 2.8vw, 1rem); color: rgba(240,237,232,0.7); max-width: 480px; margin: 0 auto; line-height: 1.5; }
+
+  .periodo-banner { background: rgba(46,201,122,0.07); border: 1px solid rgba(46,201,122,0.25); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 14px; }
+  .periodo-icon { font-size: 26px; flex-shrink: 0; }
+  .periodo-info { flex: 1; }
+  .periodo-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--success); margin-bottom: 2px; }
+  .periodo-datas { font-size: 18px; font-family: 'Syne', sans-serif; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .periodo-ano { font-size: 13px; color: var(--muted); margin-top: 1px; }
+  .periodo-status { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; border: 1px solid; }
+
+  .main { max-width: 540px; margin: 0 auto; padding: 2rem 1.25rem 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 1.5rem; margin-bottom: 1.25rem; }
+  .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px; }
+  .card-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .field { margin-bottom: 1.25rem; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 600; color: rgba(240,237,232,0.75); margin-bottom: 0.4rem; letter-spacing: 0.02em; }
+  label .req { color: var(--accent); margin-left: 2px; }
+  input[type="text"], select { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 15px; padding: 12px 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; appearance: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,168,32,0.12); }
+  input::placeholder { color: var(--muted2); }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8880' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; cursor: pointer; }
+  select option { background: #1e2027; color: var(--text); }
+
+  .info-box { background: rgba(232,168,32,0.06); border: 1px solid rgba(232,168,32,0.2); border-radius: 12px; padding: 14px 16px; margin-bottom: 1.25rem; display: flex; gap: 12px; align-items: flex-start; }
+  .info-icon { font-size: 18px; flex-shrink: 0; }
+  .info-text { font-size: 13px; color: rgba(240,237,232,0.65); line-height: 1.5; }
+  .info-text strong { color: var(--accent); font-weight: 600; }
+
+  .btn-submit { width: 100%; background: var(--accent); color: #0d0e11; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; border: none; border-radius: 12px; padding: 15px; cursor: pointer; transition: background 0.2s, transform 0.1s; margin-top: 0.25rem; }
+  .btn-submit:hover { background: var(--accent2); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(13,14,17,0.3); border-top-color: #0d0e11; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .success-screen { display: none; text-align: center; padding: 2rem 1.25rem; }
+  .success-screen.visible { display: block; }
+  .form-area.hidden { display: none; }
+  .success-icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(46,201,122,0.12); border: 2px solid rgba(46,201,122,0.3); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 28px; }
+  .success-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; }
+  .success-msg { font-size: 14.5px; color: var(--muted); line-height: 1.6; max-width: 340px; margin: 0 auto 1.5rem; }
+  .success-name { font-weight: 700; color: var(--text); font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .success-curso { display: inline-block; background: rgba(232,168,32,0.12); border: 1px solid rgba(232,168,32,0.3); color: var(--accent); font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 100px; margin-top: 0.5rem; }
+
+  .send-error { background: rgba(232,64,64,0.08); border: 1px solid rgba(232,64,64,0.25); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #f08080; margin-top: 12px; display: none; line-height: 1.5; }
+  .send-error.visible { display: block; }
+
+  .footer-note { text-align: center; font-size: 12px; color: var(--muted2); margin-top: 2rem; line-height: 1.6; }
+
+  .error-msg { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+  .field.has-error input, .field.has-error select { border-color: var(--red); }
+  .field.has-error .error-msg { display: block; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="badge">Inscrições Abertas · 2026</div>
+  <div class="header-logo">ADM<span>cast</span></div>
+  <div class="header-subtitle">FECISC · Faculdade de Educação e Ciências Integradas do Sertão de Canindé · UECE</div>
+  <div class="header-title">
+    COM(CIÊNCIA) E EXTENSÃO: Comunicação Midiática, Científica e Extensionista para a Comunidade Intra e Extramuros da FECISC/UECE
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="form-area" id="formArea">
+
+    <div class="periodo-banner">
+      <div class="periodo-icon">📅</div>
+      <div class="periodo-info">
+        <div class="periodo-label">Período de inscrição</div>
+        <div class="periodo-datas">6 a 9 de maio</div>
+        <div class="periodo-ano">2026 · FECISC/UECE</div>
+      </div>
+      <div class="periodo-status" id="periodoStatus">—</div>
+    </div>
+
+    <div class="info-box">
+      <span class="info-icon">🎙️</span>
+      <div class="info-text">
+        Aberto para discentes dos cursos de <strong>Pedagogia</strong> e <strong>Administração</strong>, além do <strong>corpo técnico</strong> da FECISC. Preencha os dados abaixo para manifestar seu interesse no curso.
+      </div>
+    </div>
+
+    <form id="inscricaoForm" novalidate>
+      <div class="card">
+        <div class="card-label">Dados do participante</div>
+
+        <div class="field" id="fieldNome">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name">
+          <div class="error-msg">Por favor, informe seu nome completo.</div>
+        </div>
+
+        <div class="field" id="fieldMatricula">
+          <label for="matricula">Matrícula <span class="req">*</span></label>
+          <input type="text" id="matricula" name="matricula" placeholder="Número de matrícula">
+          <div class="error-msg">Por favor, informe sua matrícula.</div>
+        </div>
+
+        <div class="field" id="fieldCurso">
+          <label for="curso">Vínculo com a FECISC <span class="req">*</span></label>
+          <select id="curso" name="curso">
+            <option value="" disabled selected>Selecione seu curso ou vínculo</option>
+            <option value="Pedagogia">Pedagogia</option>
+            <option value="Administração">Administração</option>
+            <option value="Corpo Técnico">Corpo Técnico da FECISC</option>
+          </select>
+          <div class="error-msg">Por favor, selecione seu vínculo.</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btnSubmit">
+        Manifestar Interesse
+      </button>
+      <div class="send-error" id="sendError">
+        ⚠️ Não foi possível enviar. Verifique sua conexão e tente novamente. Se o problema persistir, entre em contato com a coordenação do curso.
+      </div>
+    </form>
+  </div>
+
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Interesse registrado!</div>
+    <div class="success-msg">
+      Sua manifestação de interesse no curso <strong style="color:var(--text);">COM(CIÊNCIA) E EXTENSÃO</strong> foi recebida com sucesso. Em breve você receberá mais informações.
+    </div>
+    <div class="success-name" id="successNome"></div>
+    <div class="success-curso" id="successCurso"></div>
+  </div>
+
+  <p class="footer-note">
+    Curso de Extensão · PROEX/UECE · FECISC<br>
+    Coordenação: Prof. Francisco Laércio Pereira Braga<br>
+    Canindé – CE · 2026
+  </p>
+</main>
+
+<script>
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbx7-xVHMiDXBTH-f1F0YHhcXBzrqtYgXD6ojzsPKOzCiQirOIMvtxcIM_RnbQTfY3U/exec';
+
+  (function() {
+    const hoje   = new Date();
+    const inicio = new Date(2026, 4, 6);
+    const fim    = new Date(2026, 4, 9, 23, 59, 59);
+    const el     = document.getElementById('periodoStatus');
+    if (hoje < inicio) {
+      const dias = Math.ceil((inicio - hoje) / 86400000);
+      el.textContent = 'Abre em ' + dias + ' dia' + (dias > 1 ? 's' : '');
+      el.style.background = 'rgba(232,168,32,0.12)';
+      el.style.borderColor = 'rgba(232,168,32,0.3)';
+      el.style.color = '#e8a820';
+    } else if (hoje <= fim) {
+      el.textContent = 'Aberto agora';
+      el.style.background = 'rgba(46,201,122,0.12)';
+      el.style.borderColor = 'rgba(46,201,122,0.3)';
+      el.style.color = '#2ec97a';
+    } else {
+      el.textContent = 'Encerrado';
+      el.style.background = 'rgba(232,64,64,0.08)';
+      el.style.borderColor = 'rgba(232,64,64,0.25)';
+      el.style.color = '#e84040';
+    }
+  })();
+
+  function validateField(fieldId, value) {
+    const field = document.getElementById(fieldId);
+    if (!value || value.trim() === '') { field.classList.add('has-error'); return false; }
+    field.classList.remove('has-error'); return true;
+  }
+
+  ['nome','matricula'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById('field' + id.charAt(0).toUpperCase() + id.slice(1)).classList.remove('has-error');
+    });
+  });
+  document.getElementById('curso').addEventListener('change', () => {
+    document.getElementById('fieldCurso').classList.remove('has-error');
+  });
+
+  document.getElementById('inscricaoForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const nome      = document.getElementById('nome').value.trim();
+    const matricula = document.getElementById('matricula').value.trim();
+    const curso     = document.getElementById('curso').value;
+
+    let valid = true;
+    if (!validateField('fieldNome', nome))           valid = false;
+    if (!validateField('fieldMatricula', matricula)) valid = false;
+    if (!validateField('fieldCurso', curso))         valid = false;
+    if (!valid) return;
+
+    const btn    = document.getElementById('btnSubmit');
+    const errBox = document.getElementById('sendError');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Enviando...';
+    errBox.classList.remove('visible');
+
+    const data = new Date().toLocaleString('pt-BR', { timeZone: 'America/Fortaleza' });
+
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, matricula, curso, data })
+      });
+      document.getElementById('formArea').classList.add('hidden');
+      document.getElementById('successScreen').classList.add('visible');
+      document.getElementById('successNome').textContent = nome;
+      document.getElementById('successCurso').textContent = curso;
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Manifestar Interesse';
+      errBox.classList.add('visible');
+    }
+  });
+</script>
+</body>
+</html>
